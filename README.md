@@ -532,10 +532,11 @@ the mechanism.
    it needs, and anything surprising about what it costs. The size table in
    [What it costs](#what-it-costs) is the reason: on a 30 KB machine, what a
    program links is worth writing down.
-7. **Commit what the source builds, not the disk image.** The `.prg` or 32 KB
-   `.crt` and its `.lst` are committed so a reader can see what comes out
-   without installing cc65. `.img`, `.map` and the larger Flash Cart images are
-   in `.gitignore`.
+7. **Commit what the source builds, not the disk image.** The `.prg` or `.crt`
+   and its `.lst` are committed so a reader can see what comes out without
+   installing cc65: for a cartridge, the 32 KB `.crt` and every Flash Cart size
+   `make all-flash` builds, with and without `VDP=1`. `.img` and `.map` are in
+   `.gitignore`.
 
 Then open a pull request. If the program turned into something with a life of
 its own while you were writing it, give it a repository of its own instead and
