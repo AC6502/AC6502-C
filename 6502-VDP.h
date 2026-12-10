@@ -401,7 +401,7 @@ void __fastcall__ RtcWriteNVRAM(unsigned char addr, unsigned char value);
 
 /* --- NVRAM Save Slots (DS1511Y) (BIOS v1.6) --- */
 /* The same 256 bytes as 16 slots of 14 payload bytes each, with an owner ID
- * and a checksum per slot (layout in 6502-VDP.inc and the BIOS README).  All
+ * and a checksum per slot (layout in 6502-VDP.inc and the BIOS's docs/KERNAL.md).  All
  * six check for the RTC themselves. */
 
 unsigned int __fastcall__ NvStat(unsigned char slot);
