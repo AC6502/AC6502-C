@@ -10,7 +10,7 @@
 // 6502-16K.cfg here already carries: FEATURES, SYMBOLS, a ZP and a RAM area,
 // the DATA-load-into-RAM split and the CONDES tables. So a C banked config is
 // the assembly banked layout PLUS all of that, with three placement decisions
-// the assembly version never has to make. They are spelt out in each generated
+// the assembly version never has to make. They are spelled out in each generated
 // file, because each of them looks arbitrary and none of them is.
 //
 // The mapper is AC6502-VCS PLAN.md §2; the bank layout follows AC6502-CRT's
