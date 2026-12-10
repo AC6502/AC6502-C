@@ -98,7 +98,7 @@ selected across the call. Everything after `set_bank` is an ordinary read of
 ordinary memory — once a bank is selected it is not special, and that is the
 whole idea.
 
-Bank 0 holds a recognisable filler string, and `main()` prints an initialized
+Bank 0 holds a recognizable filler string, and `main()` prints an initialized
 variable beside it. That is the cheap check on the one thing that would fail
 silently: `DATA`'s load image is pinned to the fixed region, and if it were in
 a bank the startup would copy bank 0's filler into every initialized variable
@@ -113,6 +113,6 @@ instead — correctly, every time, until somebody used bank 0 for something.
 drops it without a word and boots to BASIC. `make eeprom` refuses a flash
 image; `make flash FLASH=512K` burns one in circuit through the Flash Helper.
 
-See the repository README's [Banked
-cartridges](../README.md#banked-cartridges) for the rules, chiefly that C code
+See [Banked
+cartridges](../docs/cartridges.md#banked-cartridges) for the rules, chiefly that C code
 stays in the fixed region and only `const` data goes in a bank.
