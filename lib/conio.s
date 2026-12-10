@@ -48,7 +48,7 @@
 ;       register 7 through VC — puts the shadow out of step, and the next
 ;       textcolor() or bgcolor() will restore the half it thinks it knows.
 ;
-;   ON THE 6502-PICOVDP (the VDP build, BIOS 2.x)
+;   ON THE AC6502-PICOVDP (the VDP build, BIOS 2.x)
 ;   ----------------------------------------------
 ;   The Text console colours every cell, which is what conio expects:
 ;

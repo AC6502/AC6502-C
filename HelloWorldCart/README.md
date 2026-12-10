@@ -60,7 +60,7 @@ Run:
 
     make run
 
-Build and run for an ACE with a 6502-PICOVDP on BIOS 2.x (`HelloWorldCart-VDP.crt`):
+Build and run for an ACE with an AC6502-PICOVDP on BIOS 2.x (`HelloWorldCart-VDP.crt`):
 
     make VDP=1
     make VDP=1 run

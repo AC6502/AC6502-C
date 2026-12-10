@@ -5,7 +5,7 @@
 #                constant they share
 #
 # Both run for both pairs: 6502.h / 6502.inc (BIOS 1.x, TMS9918A) and
-# 6502-VDP.h / 6502-VDP.inc (BIOS 2.x, 6502-PICOVDP).  They are cheap enough to
+# 6502-VDP.h / 6502-VDP.inc (BIOS 2.x, AC6502-PICOVDP).  They are cheap enough to
 # run on every build, which is why the root Makefile calls this directory like
 # any other.  `make check` at the top level runs just these.
 

@@ -1,10 +1,10 @@
 /* =============================================================================
  *   6502-VDP.h — AC6502 system header for C programs on the ACE with a
- *                6502-PICOVDP
+ *                AC6502-PICOVDP
  * =============================================================================
  *
  *   CPU:       WDC 65C02S
- *   Video:     6502-PICOVDP (SPEC draft 0.5)
+ *   Video:     AC6502-PICOVDP (SPEC draft 0.5)
  *   BIOS:      v2.2.0
  *   Compiler:  cc65
  *
@@ -15,7 +15,7 @@
  *
  *   An ACE with a TMS9918A on BIOS 1.x uses 6502.h and 6502.lib instead.  A
  *   program built with this header links 6502-VDP.lib, and only runs on an ACE
- *   with a 6502-PICOVDP on BIOS 2.x.  To build one source both ways, select
+ *   with an AC6502-PICOVDP on BIOS 2.x.  To build one source both ways, select
  *   the header with the VDP macro (make VDP=1 passes -D VDP):
  *
  *       #ifdef VDP
@@ -122,10 +122,10 @@
 #define HW_SC               0x10          /* Bit 4: Serial card   (IO 5, R6551AP) */
 #define HW_GPIO             0x20          /* Bit 5: GPIO card     (IO 6, 65C22 VIA) */
 #define HW_SID              0x40          /* Bit 6: Sound card    (IO 7, SID/ARMSID) */
-#define HW_VID              0x80          /* Bit 7: Video card    (IO 8, a 6502-PICOVDP with the built-in font) */
+#define HW_VID              0x80          /* Bit 7: Video card    (IO 8, an AC6502-PICOVDP with the built-in font) */
 
 /* IO_MODE values: */
-#define IO_MODE_VIDEO       0x00          /* Console output goes to the 6502-PICOVDP */
+#define IO_MODE_VIDEO       0x00          /* Console output goes to the AC6502-PICOVDP */
 #define IO_MODE_SERIAL      0x01          /* Console output goes to the R6551AP */
 #define IO_MIRROR           0x02          /* With IO_MODE_VIDEO: every character also goes to serial (v2.2; off at boot) */
 
@@ -227,7 +227,7 @@ void __fastcall__ SetIOMode(unsigned char mode);
 unsigned char GetIOMode(void);
 /* The active console mode. */
 
-/* --- Video console (6502-PICOVDP) --- */
+/* --- Video console (AC6502-PICOVDP) --- */
 /* KernalInit leaves the card in its legacy submode; the first Chrout,
  * VideoClear, VideoSetCursor, VideoGetCursor or VideoSetColor brings the 40x24
  * Text console up (InitVideo, then a clear). */
@@ -924,7 +924,7 @@ void waitvsync(void);
 #define SID_NOTE_Bb7         SID_NOTE_AS7
 /* B7 (~3951 Hz = 0x102F0) exceeds the 16-bit SID register — not defined. */
 
-/* --- Video Card (6502-PICOVDP) (IO 8: $9C00-$9C03) --- */
+/* --- Video Card (AC6502-PICOVDP) (IO 8: $9C00-$9C03) --- */
 /* Two complete, independent port pairs, each with its own VRAM pointer,
  * command flip-flop and status select.  Use port A in foreground code and
  * port B in interrupt handlers; the Kernal never touches port B.
@@ -1196,7 +1196,7 @@ struct __ac_sid {
 
 #define SID                 (*(volatile struct __ac_sid *)0x9800)
 
-/* --- Video Card (6502-PICOVDP) (IO 8: $9C00-$9C03) --- */
+/* --- Video Card (AC6502-PICOVDP) (IO 8: $9C00-$9C03) --- */
 /* Two port pairs, and each command port reads as status.  A register write is
  * two bytes to a command port — the value, then the register number with
  * VC_REG_WRITE set:
@@ -1259,7 +1259,7 @@ struct __ac_vc {
 #define VID_ATTR_TABLE      0x0400        /* VRAM address of attribute table (960 bytes, fg<<4 | bg; L0ATTR = $01) */
 #define VID_PATTERN_TABLE   0x0800        /* VRAM address of pattern table (2048 bytes; L0PAT = $01) */
 
-/* --- 6502-PICOVDP: MODE0 / MODE1 bits --- */
+/* --- AC6502-PICOVDP: MODE0 / MODE1 bits --- */
 /* M1, M2 and M3 select the display mode only while VMODE is VC_VMODE_LEGACY. */
 #define VC_MODE0_M3         0x02          /* M3 legacy mode select */
 #define VC_MODE1_DISP       0x40          /* Display enable */
@@ -1269,14 +1269,14 @@ struct __ac_vc {
 #define VC_MODE1_SPRSIZE    0x02          /* Sprite size: 0 = 8x8, 1 = 16x16 */
 #define VC_MODE1_SPRMAG     0x01          /* Magnify sprites x2 */
 
-/* --- 6502-PICOVDP: VMODE values --- */
+/* --- AC6502-PICOVDP: VMODE values --- */
 #define VC_VMODE_LEGACY     0x0           /* M1/M2/M3 select the mode (reset) */
 #define VC_VMODE_TEXT       0x1           /* 40x24 cells of 6x8, 240x192 */
 #define VC_VMODE_COMPACT    0x2           /* 32x24 cells of 8x8, 256x192 */
 #define VC_VMODE_GRAPHICS   0x3           /* 32x30 cells of 8x8, 256x240 */
 #define VC_VMODE_FULL       0x4           /* 40x30 cells of 8x8, 320x240, no border */
 
-/* --- 6502-PICOVDP: L0CTRL / L1CTRL bits --- */
+/* --- AC6502-PICOVDP: L0CTRL / L1CTRL bits --- */
 /* Pick one depth and one attribute source, then OR in the flags. */
 #define VC_LCTRL_1BPP       0x00          /* b1:0 bit depth — 8 bytes per tile */
 #define VC_LCTRL_2BPP       0x01          /*   16 bytes per tile */
@@ -1290,14 +1290,14 @@ struct __ac_vc {
 #define VC_LCTRL_OPAQUE     0x20          /* b5 index 0 opaque */
 #define VC_LCTRL_SCRX8      0x40          /* b6 horizontal scroll bit 8 */
 
-/* --- 6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) --- */
+/* --- AC6502-PICOVDP: attribute byte (layers at 2/4/8bpp, and sprites) --- */
 #define VC_ATTR_SUBPAL      0x0F          /* b3:0 sub-palette */
 #define VC_ATTR_FLIPH       0x10          /* b4 flip horizontally */
 #define VC_ATTR_FLIPV       0x20          /* b5 flip vertically */
 #define VC_ATTR_PRIORITY    0x40          /* b6 priority */
 #define VC_ATTR_BIT8        0x80          /* b7 layer: pattern index bit 8; sprite: X bit 8 */
 
-/* --- 6502-PICOVDP: SPRCTRL bits --- */
+/* --- AC6502-PICOVDP: SPRCTRL bits --- */
 #define VC_SPRCTRL_ENABLE   0x01          /* b0 sprites enable */
 #define VC_SPRCTRL_COLLIDE  0x02          /* b1 collision detection enable */
 #define VC_SPRCTRL_TERM     0x04          /* b2 a Y of VC_SPRITE_END ends the list */
@@ -1307,13 +1307,13 @@ struct __ac_vc {
 #define VC_SPRCTRL_4BPP     0x20
 #define VC_SPRCTRL_8BPP     0x30
 
-/* --- 6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) --- */
+/* --- AC6502-PICOVDP: interrupt sources (IRQEN bits, latched in STAT1) --- */
 #define VC_IRQ_VBLANK       0x01          /* b0 end of the active picture */
 #define VC_IRQ_SCANLINE     0x02          /* b1 display line matches IRQLINE */
 #define VC_IRQ_OVERFLOW     0x04          /* b2 a sprite was dropped */
 #define VC_IRQ_COLLISION    0x08          /* b3 two sprites collided */
 
-/* --- 6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) --- */
+/* --- AC6502-PICOVDP: status registers (values for STATSEL_A / STATSEL_B) --- */
 /* Reading STAT0 clears its flags, STAT7, the collision map and the vblank,
  * overflow and collision latches in STAT1.  Reading STAT1 clears only the
  * STAT1 latches. */
@@ -1335,7 +1335,7 @@ struct __ac_vc {
 #define VC_STAT3_VBLANK     0x01          /* Vertical blanking */
 #define VC_STAT3_HBLANK     0x02          /* Horizontal blanking (advisory) */
 
-#define VC_ID               0xAC          /* STAT4 on a 6502-PICOVDP */
+#define VC_ID               0xAC          /* STAT4 on an AC6502-PICOVDP */
 
 #define VC_CAP_LAYER2       0x01          /* STAT6 b0 two layers */
 #define VC_CAP_8BPP         0x02          /* STAT6 b1 8bpp layer */
@@ -1345,14 +1345,14 @@ struct __ac_vc {
 #define VC_CAP_VRAM64K      0x20          /* STAT6 b5 64 KB VRAM */
 #define VC_CAP_FONT         0x80          /* STAT6 b7 built-in font */
 
-/* --- 6502-PICOVDP: FONT values --- */
+/* --- AC6502-PICOVDP: FONT values --- */
 /* OR a layer into a font ID: VC_FONT_LAYER1 | VC_FONT_CP437.  The load lands
  * at the next vertical blank; VdpLoadFont() waits for it. */
 #define VC_FONT_LAYER0      0x00          /* b7 clear: layer 0's pattern table */
 #define VC_FONT_LAYER1      0x80          /* b7 set: layer 1's pattern table */
 #define VC_FONT_CP437       0x00          /* Font $00: CP437, 6x8, 2,048 bytes */
 
-/* --- 6502-PICOVDP: VRAM --- */
+/* --- AC6502-PICOVDP: VRAM --- */
 #define VC_PALETTE          0xFC00        /* Palette at reset PALBASE: 256 entries of 0x0R, 0xGB */
 #define VC_SPRITE_END       0xD0          /* Sprite Y that ends the list while VC_SPRCTRL_TERM is set */
 

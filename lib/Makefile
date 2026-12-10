@@ -3,7 +3,7 @@
 # Produces two archives from the same sources:
 #
 #   ../6502.lib       BIOS 1.x and the TMS9918A (6502.h, 6502.inc); objects in lib/
-#   ../6502-VDP.lib   BIOS 2.x and the 6502-PICOVDP (6502-VDP.h, 6502-VDP.inc),
+#   ../6502-VDP.lib   BIOS 2.x and the AC6502-PICOVDP (6502-VDP.h, 6502-VDP.inc),
 #                     built with -D VDP --asm-define VDP; objects in lib/vdp/
 #
 # Each holds the C runtime startup (crt0), a wrapper for each Kernal jump

@@ -7,7 +7,7 @@
 # lib/ is handled separately and always first, because every program
 # links against the 6502.lib or 6502-VDP.lib it produces.
 #
-# make VDP=1 reaches every program's Makefile and builds its 6502-PICOVDP /
+# make VDP=1 reaches every program's Makefile and builds its AC6502-PICOVDP /
 # BIOS 2.x version beside the legacy one.
 
 .PHONY: all lib check configs check-configs clean

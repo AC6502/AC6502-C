@@ -1,5 +1,5 @@
 ; =============================================================================
-;   vdp.s — the 6502-PICOVDP Kernal entries (BIOS 2.x)
+;   vdp.s — the AC6502-PICOVDP Kernal entries (BIOS 2.x)
 ; =============================================================================
 ;   Archived only into 6502-VDP.lib.  These entries are bare RTS slots on a
 ;   1.x ROM, so a legacy program must not be able to link them: 6502.lib does

@@ -3,7 +3,7 @@ CPU = 65C02
 
 CFLAGS = -t none --cpu $(CPU) -O -I .. --asm-include-dir ..
 
-# VDP=1 builds for an ACE with a 6502-PICOVDP and BIOS 2.x (6502-VDP.h,
+# VDP=1 builds for an ACE with an AC6502-PICOVDP and BIOS 2.x (6502-VDP.h,
 # 6502-VDP.lib).  The default builds for BIOS 1.x and the TMS9918A (6502.h,
 # 6502.lib).  ROM=path runs the build on that BIOS image instead of the bundled one.
 VDP ?= 0

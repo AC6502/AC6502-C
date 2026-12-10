@@ -18,7 +18,7 @@ language — see [Cartridges](#cartridges).
 
 Every program also builds two ways from the same source: `make` for any ACE on
 BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a
-[6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x — see
+[AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x — see
 [Choosing a build](#choosing-a-build).
 
 ## What this repository is for
@@ -87,7 +87,7 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 
 ### Available Targets
 
-- `make` or `make all` - Build the program (`make VDP=1` builds the 6502-PICOVDP version)
+- `make` or `make all` - Build the program (`make VDP=1` builds the AC6502-PICOVDP version)
 - `make view` - Display hexdump of the built program
 - `make size` - Print the segment sizes from the link map
 - `make woz` - Create a Wozmon compatible file using [bin2woz](https://github.com/acwright/bin2woz)
@@ -125,7 +125,7 @@ Six pieces, five of them shared at the top level:
 |---|---|
 | `6502.h` | The Kernal, the IO registers and the constants, for C (BIOS 1.x, TMS9918A) |
 | `6502.inc` | The same thing for ca65 — kept identical to the copy in [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) |
-| `6502-VDP.h`, `6502-VDP.inc` | The same pair for BIOS 2.x and the 6502-PICOVDP — see [Choosing a build](#choosing-a-build) |
+| `6502-VDP.h`, `6502-VDP.inc` | The same pair for BIOS 2.x and the AC6502-PICOVDP — see [Choosing a build](#choosing-a-build) |
 | `6502.cfg` | The linker config: where the program, the C stack and the heap go |
 | `6502-16K.cfg` | The same, for a cartridge ROM at `$C000` |
 | `6502-128K.cfg` … `6502-1M.cfg` | The same, for a banked Flash Cart — generated, see [Banked cartridges](#banked-cartridges) |
@@ -136,7 +136,7 @@ Six pieces, five of them shared at the top level:
 
 | | `make` | `make VDP=1` |
 |---|---|---|
-| Machine | any ACE, TMS9918A | ACE with a 6502-PICOVDP |
+| Machine | any ACE, TMS9918A | ACE with an AC6502-PICOVDP |
 | BIOS | 1.x | 2.x |
 | Header | `6502.h` | `6502-VDP.h` |
 | Library | `6502.lib` | `6502-VDP.lib` |
@@ -548,7 +548,7 @@ on the documentation site.
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language; `HelloWorld` and `HelloWorldCart` are there too
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.h` and `6502.inc` (1.x) and `6502-VDP.h` and `6502-VDP.inc` (2.x)
-- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.h`
+- [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.h`
 - [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run these programs without hardware
 - [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the assembly templates for a program, a cartridge and a raw binary
