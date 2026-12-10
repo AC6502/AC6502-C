@@ -40,7 +40,7 @@ int main(void)
      *
      * A TMS9918 register write is two bytes to the same port: the value, then
      * the register number with VC_REG_WRITE set.  Register 7 holds the text
-     * colour in its high nibble and the backdrop in its low one, and both take
+     * color in its high nibble and the backdrop in its low one, and both take
      * effect across the whole screen at once — there is nothing to redraw.
      *
      * VideoSetColor((TMS_LT_GREEN << 4) | TMS_BLACK) is the Kernal's one-call
@@ -49,9 +49,9 @@ int main(void)
      * address as the VC_REG macro, and compiles to the same two stores. */
     if (HW_PRESENT & HW_VID) {
 #ifdef VDP
-        /* On the PICOVDP every cell carries its own colour, taken from the
+        /* On the PICOVDP every cell carries its own color, taken from the
          * pen when it is written, and register 7's low nibble is only the
-         * border.  So the text colour is the pen, set through the Kernal,
+         * border.  So the text color is the pen, set through the Kernal,
          * which also makes the border follow the background. */
         VideoSetColor((TMS_LT_GREEN << 4) | TMS_BLACK);
 #else

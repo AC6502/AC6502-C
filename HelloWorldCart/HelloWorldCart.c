@@ -72,7 +72,7 @@
 static const char banked_greeting[] = "...and this one lives in bank $01.";
 #pragma rodata-name (pop)
 
-/* Bank 0 gets a recognisable pattern, for the check in main().  This is the
+/* Bank 0 gets a recognizable pattern, for the check in main().  This is the
  * cheap version of catching the DATA-load-address trap: bank 0 is what the
  * register holds at reset, so a config that left DATA's load image in a bank
  * would copy THIS into the initialized variables and appear to work until
@@ -101,7 +101,7 @@ int main(void)
     /* Green text on a black backdrop, the one-call way.  HelloWorld.c spells
      * the same thing out as two register writes through the video card's IO
      * block; this is what you would normally reach for.  On the PICOVDP it
-     * sets the pen, the colour of the text printed from here on. */
+     * sets the pen, the color of the text printed from here on. */
     VideoSetColor((TMS_LT_GREEN << 4) | TMS_BLACK);
 
     /* The cheap way: straight out through the Kernal. */

@@ -1056,7 +1056,7 @@ struct __ac_vc {
 
 #define VC_REG_WRITE        0x80          /* OR with a register number to select it */
 #define VC_ADDR_WRITE       0x40          /* OR with a VRAM address high byte to write */
-#define VC_REG_COLOR        7             /* Register 7: (text colour << 4) | backdrop */
+#define VC_REG_COLOR        7             /* Register 7: (text color << 4) | backdrop */
 
 
 /* =============================================================================

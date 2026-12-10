@@ -30,11 +30,11 @@
 ;
 ;   WHERE THE TMS9918 DOES NOT FIT
 ;   ------------------------------
-;   conio was designed around the VIC-II, which colours every character cell
+;   conio was designed around the VIC-II, which colors every character cell
 ;   individually.  A TMS9918 in text mode has one foreground and one backdrop
 ;   for the whole screen, so:
 ;
-;     - textcolor() and bgcolor() recolour the entire screen, not the text
+;     - textcolor() and bgcolor() recolor the entire screen, not the text
 ;       written after the call.  They return the previous value and behave
 ;       sensibly; they just are not per-character.
 ;     - bordercolor() is the same register as bgcolor() — in text mode the
@@ -42,17 +42,17 @@
 ;     - revers() has nothing to drive it.  There is no reverse attribute and
 ;       no inverse half to the character set, so it records the flag, returns
 ;       the old one, and changes nothing on screen.
-;     - Register 7 cannot be read back, so the colour shadow starts at the
+;     - Register 7 cannot be read back, so the color shadow starts at the
 ;       value InitVideo leaves there ($1F, black on white).  A program that
-;       changes the colour by any other route — VideoSetColor(), or writing
+;       changes the color by any other route — VideoSetColor(), or writing
 ;       register 7 through VC — puts the shadow out of step, and the next
 ;       textcolor() or bgcolor() will restore the half it thinks it knows.
 ;
 ;   ON THE AC6502-PICOVDP (the VDP build, BIOS 2.x)
 ;   ----------------------------------------------
-;   The Text console colours every cell, which is what conio expects:
+;   The Text console colors every cell, which is what conio expects:
 ;
-;     - textcolor() and bgcolor() set the pen, VID_PEN, so they colour the
+;     - textcolor() and bgcolor() set the pen, VID_PEN, so they color the
 ;       text written after the call and leave the screen as it is.  VID_PEN
 ;       is RAM the Kernal keeps, so there is no shadow to fall out of step.
 ;     - bordercolor() is still bgcolor(): VideoSetColor writes register 7

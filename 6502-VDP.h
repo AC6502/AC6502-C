@@ -245,7 +245,7 @@ void VideoClear(void);
  * the scroll origin back to row 0. */
 
 void __fastcall__ VideoPutChar(char c);
-/* Write a character, coloured with the pen, at the cursor without advancing
+/* Write a character, colored with the pen, at the cursor without advancing
  * the cursor. */
 
 void __fastcall__ VideoSetCursor(unsigned char col, unsigned char row);
@@ -263,9 +263,9 @@ void VideoScroll(void);
  * in the pen. */
 
 void __fastcall__ VideoSetColor(unsigned char color);
-/* Set the pen, (foreground << 4) | background in TMS_* palette row 0 colours,
+/* Set the pen, (foreground << 4) | background in TMS_* palette row 0 colors,
  * for text printed from now on, and the border, which follows the background.
- * Text already on screen keeps its colours. */
+ * Text already on screen keeps its colors. */
 
 void __fastcall__ VideoChroutRaw(char c);
 /* Write a character to video with no control-code handling — always a glyph,
@@ -569,7 +569,7 @@ void waitvsync(void);
  *   <conio.h>   The full console API: clrscr, gotoxy, cputs, cprintf, cgetc,
  *               kbhit, cputhex8/16, chline, cvline.  Output follows IO_MODE,
  *               so it works on the serial console too.  textcolor() and
- *               bgcolor() set the pen, so they colour text written after the
+ *               bgcolor() set the pen, so they color text written after the
  *               call; bordercolor() is bgcolor(), and revers() does nothing
  *               on screen — see the comment at the top of lib/conio.s.
  *
@@ -1356,9 +1356,9 @@ struct __ac_vc {
 #define VC_PALETTE          0xFC00        /* Palette at reset PALBASE: 256 entries of 0x0R, 0xGB */
 #define VC_SPRITE_END       0xD0          /* Sprite Y that ends the list while VC_SPRCTRL_TERM is set */
 
-/* --- Colour Constants (palette row 0) --- */
-/* The PICOVDP's default palette puts the sixteen TMS9918 colours in row 0 at
- * their TMS9918 indices, so these name the same colours they always did.
+/* --- Color Constants (palette row 0) --- */
+/* The PICOVDP's default palette puts the sixteen TMS9918 colors in row 0 at
+ * their TMS9918 indices, so these name the same colors they always did.
  * Pass as (foreground << 4) | background, e.g. white on black = 0xF0. */
 #define TMS_TRANSPARENT     0x0
 #define TMS_BLACK           0x1

@@ -88,7 +88,7 @@ int __fastcall__ clock_gettime(clockid_t clock_id, struct timespec *tp)
 }
 
 /* time() lives here rather than being taken from cc65's library, and the
- * reason is link order rather than behaviour.
+ * reason is link order rather than behavior.
  *
  * ld65 scans 6502.lib before the target library, so a reference that only
  * appears inside the target library cannot reach back.  cc65's own time()
@@ -97,7 +97,7 @@ int __fastcall__ clock_gettime(clockid_t clock_id, struct timespec *tp)
  *     common/time.s:30: Warning: Unresolved external '_clock_gettime'
  *
  * Defining time() here satisfies the call out of 6502.lib, cc65's version is
- * never pulled, and nothing dangles.  The behaviour is the same, including
+ * never pulled, and nothing dangles.  The behavior is the same, including
  * returning (time_t)-1 and leaving errno set when the clock cannot be read. */
 time_t __fastcall__ time(time_t *t)
 {
