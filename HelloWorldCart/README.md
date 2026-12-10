@@ -5,7 +5,7 @@ The same greeting as [HelloWorld](../HelloWorld), built as a cartridge ROM
 instead of a `.prg`.
 
 The assembly version of this program lives in
-[6502-ASM](https://github.com/acwright/6502-ASM); this is the same cartridge
+[6502-ASM](https://github.com/AC6502/AC6502-ASM); this is the same cartridge
 written for cc65, and the same 32 KB image comes out the other end.
 
 A cartridge overlays `$C000-$FFFF`, replacing BASIC, Wozmon, the CPU vectors
