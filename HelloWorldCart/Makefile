@@ -22,7 +22,7 @@ else
 endif
 
 # FLASH=128K|256K|512K|1M builds a banked Flash Cart image instead of a 32K ROM
-# cart.  The naming is 6502-VCS PLAN.md §1 — -VDP first, then the target — so
+# cart.  The naming is AC6502-VCS PLAN.md §1 — -VDP first, then the target — so
 # `make VDP=1 FLASH=1M` is HelloWorldCart-VDP-1M.crt.
 #
 # Two things change besides the config.  The startup object becomes
@@ -95,7 +95,7 @@ eeprom:
 
 # Burn a Flash Cart through the Flash Helper.  `6502-flash program` reads the
 # .crt and nothing else — there is no flag that folds a .sav into what it
-# writes, by design (6502-VCS PLAN.md §4).
+# writes, by design (AC6502-VCS PLAN.md §4).
 flash:
 	@if [ -z "$(FLASH)" ]; then \
 	  echo "make flash needs a cart target, as in: make flash FLASH=512K" >&2; \

@@ -31,7 +31,7 @@ check: check-configs
 
 # The four banked cartridge configs are generated — 15 to 127 near-identical
 # bank stanzas is how a hand-written set drifts — and committed, so they can be
-# read and diffed. They are NOT copies of 6502-ASM's: a C config also carries
+# read and diffed. They are NOT copies of AC6502-ASM's: a C config also carries
 # FEATURES, SYMBOLS, the ZP and RAM areas and the DATA-load-into-RAM split.
 configs:
 	@node tools/make-cart-cfg.mjs

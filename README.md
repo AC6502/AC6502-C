@@ -1,9 +1,9 @@
-6502-C
+AC6502-C
 ======
 
 C code for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems, built with [cc65](https://cc65.github.io/).
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> The assembly counterpart of this repository is [6502-ASM](https://github.com/AC6502/AC6502-ASM).
+> The assembly counterpart of this repository is [AC6502-ASM](https://github.com/AC6502/AC6502-ASM).
 
 A C program here compiles to exactly the same thing an assembly program does:
 a `.prg` that loads at `$0800`, carries a BASIC stub so `RUN` starts it, and
@@ -34,16 +34,16 @@ directory next to a twenty-line demo.
 
 The same idea in the other two languages:
 
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
-- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — BASIC listings
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
+- [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — BASIC listings
 
 There is no separate template repository for C — [HelloWorld](HelloWorld) and
 [HelloWorldCart](HelloWorldCart) are the two things to copy, and they are kept
 here because a C program needs the library and the headers next to it. The
 assembly templates are the equivalents one level down:
-[6502-PRG](https://github.com/AC6502/AC6502-PRG) for a program in RAM,
-[6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a banked
-Flash Cart, and [6502-BIN](https://github.com/AC6502/AC6502-BIN) for raw
+[AC6502-PRG](https://github.com/AC6502/AC6502-PRG) for a program in RAM,
+[AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a banked
+Flash Cart, and [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) for raw
 machine code with no BASIC stub.
 
 ## Building Programs
@@ -124,7 +124,7 @@ Six pieces, five of them shared at the top level:
 | File | What it is |
 |---|---|
 | `6502.h` | The Kernal, the IO registers and the constants, for C (BIOS 1.x, TMS9918A) |
-| `6502.inc` | The same thing for ca65 — kept identical to the copy in [6502-ASM](https://github.com/AC6502/AC6502-ASM) |
+| `6502.inc` | The same thing for ca65 — kept identical to the copy in [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) |
 | `6502-VDP.h`, `6502-VDP.inc` | The same pair for BIOS 2.x and the 6502-PICOVDP — see [Choosing a build](#choosing-a-build) |
 | `6502.cfg` | The linker config: where the program, the C stack and the heap go |
 | `6502-16K.cfg` | The same, for a cartridge ROM at `$C000` |
@@ -518,7 +518,7 @@ the mechanism.
    top level for all three — `-I ..` for the headers, `-C ../6502.cfg` (or
    `../6502-16K.cfg` for a cartridge) for the config, `../6502.lib` for the
    library — and keeps no copies of its own. `6502.inc` and `6502-VDP.inc` are
-   kept identical to [6502-ASM](https://github.com/AC6502/AC6502-ASM)'s, and
+   kept identical to [AC6502-ASM](https://github.com/AC6502/AC6502-ASM)'s, and
    `make check` compares each header against its include so the pair cannot
    drift apart.
 4. **Build both ways if the program can.** `make VDP=1` picks `6502-VDP.h` and
@@ -545,13 +545,13 @@ on the documentation site.
 
 ## Related
 
-- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language; `HelloWorld` and `HelloWorldCart` are there too
-- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.h` and `6502.inc` (1.x) and `6502-VDP.h` and `6502-VDP.inc` (2.x)
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language; `HelloWorld` and `HelloWorldCart` are there too
+- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.h` and `6502.inc` (1.x) and `6502-VDP.h` and `6502-VDP.inc` (2.x)
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.h`
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run these programs without hardware
-- [6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) / [6502-BIN](https://github.com/AC6502/AC6502-BIN) — the assembly templates for a program, a cartridge and a raw binary
+- [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the assembly templates for a program, a cartridge and a raw binary
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site
 
 ## License
