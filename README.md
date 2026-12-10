@@ -2,7 +2,7 @@ AC6502-C
 ======
 
 C code for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems, built with [cc65](https://cc65.github.io/).
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
 > The assembly counterpart of this repository is [AC6502-ASM](https://github.com/AC6502/AC6502-ASM).
 
 A C program here compiles to exactly the same thing an assembly program does:
@@ -83,7 +83,7 @@ For more information, see the [cffs project](https://github.com/AC6502/AC6502-CF
 
 #### 6502 CLI
 
-Installed via the [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
+Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
 
 ### Available Targets
 
@@ -466,11 +466,11 @@ name is a label; the size in the bytes is what the machine reads** —
 everything that loads a `.crt` picks the mapper from the byte count, and only
 warns when the name disagrees.
 
-`make run` on a banked image needs 6502-EMULATOR 3.4.0 or later; an older one
+`make run` on a banked image needs AC6502-EMULATOR 3.4.0 or later; an older one
 drops anything that is not 32,768 bytes without a word and boots to BASIC.
 `make flash` burns a Flash Cart in circuit through the Flash Helper, and reads
 the `.crt` and nothing else — there is no flag that folds a save into what it
-writes. The [Bigger cartridges](https://acwright.github.io/6502-DOCS/assembly/flash-carts)
+writes. The [Bigger cartridges](https://docs.ac6502.org/assembly/flash-carts)
 chapter is the full explanation.
 
 ## What it costs
@@ -540,7 +540,7 @@ the mechanism.
 
 Then open a pull request. If the program turned into something with a life of
 its own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://acwright.github.io/6502-DOCS/software/)
+[add it to the software list](https://docs.ac6502.org/software/)
 on the documentation site.
 
 ## Related
@@ -549,10 +549,10 @@ on the documentation site.
 - [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language; `HelloWorld` and `HelloWorldCart` are there too
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind `6502.h` and `6502.inc` (1.x) and `6502-VDP.h` and `6502-VDP.inc` (2.x)
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card behind `6502-VDP.h`
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run these programs without hardware
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run these programs without hardware
 - [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — the same kind of collection for BASIC listings
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — the assembly templates for a program, a cartridge and a raw binary
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site
 
 ## License
 

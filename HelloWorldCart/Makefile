@@ -12,7 +12,7 @@ ifeq ($(VDP),1)
   LIB      = ../6502-VDP.lib
   CRT0DIR  = ../lib/vdp
   CFLAGS  += -D VDP --asm-define VDP
-  # --vdp picovdp needs 6502-EMULATOR 3.x or later
+  # --vdp picovdp needs AC6502-EMULATOR 3.x or later
   RUNFLAGS = --vdp picovdp
 else
   SUFFIX   =
@@ -77,7 +77,7 @@ view:
 size:
 	grep -A12 "^Segment list:" $(OUT).map
 
-# A banked image needs 6502-EMULATOR 3.4.0 or later.  On 3.3.0 the cartridge is
+# A banked image needs AC6502-EMULATOR 3.4.0 or later.  On 3.3.0 the cartridge is
 # dropped without a word and the machine boots to BASIC.
 run:
 	6502 run $(RUNFLAGS) --cart $(OUT).crt

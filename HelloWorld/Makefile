@@ -13,7 +13,7 @@ ifeq ($(VDP),1)
   OUT      = $(TARGET)-VDP
   LIB      = ../6502-VDP.lib
   CFLAGS  += -D VDP --asm-define VDP
-  # --vdp picovdp needs 6502-EMULATOR 3.x or later
+  # --vdp picovdp needs AC6502-EMULATOR 3.x or later
   RUNFLAGS = --vdp picovdp
 else
   OUT      = $(TARGET)

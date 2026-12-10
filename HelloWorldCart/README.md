@@ -109,7 +109,7 @@ instead — correctly, every time, until somebody used bank 0 for something.
     make FLASH=512K size
     make all-flash
 
-`make run` on a banked image needs 6502-EMULATOR 3.4.0 or later; an older one
+`make run` on a banked image needs AC6502-EMULATOR 3.4.0 or later; an older one
 drops it without a word and boots to BASIC. `make eeprom` refuses a flash
 image; `make flash FLASH=512K` burns one in circuit through the Flash Helper.
 
