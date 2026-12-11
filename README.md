@@ -64,8 +64,8 @@ Cart itself.
   `printf` and the rest cost in bytes.
 - **[docs/cartridges.md](docs/cartridges.md):** cartridges and banked Flash Carts in C.
 - **[docs/building.md](docs/building.md):** the tools and every make target.
-- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a program of your own.
-- **[AGENTS.md](AGENTS.md):** the checks that keep the headers, the includes and the configs right.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a program of your own, and the checks that keep the
+  headers, the includes and the configs right.
 
 [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) and [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) are the same
 kind of collection for assembly and for BASIC. The assembly templates are

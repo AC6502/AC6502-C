@@ -63,6 +63,10 @@ every program directory, `make VDP=1` builds every program's VDP version, and
 `make check` runs the header checks in `tests/` and the banked-config check.
 `make configs` regenerates the four banked cartridge configs.
 
+Those configs are this repository's own, written by `tools/make-cart-cfg.mjs`. AC6502-CRT has a generator of the same
+name that writes the assembly configs, and both follow one Flash Cart bank layout: a change to that layout is made in
+both generators, and both sets of configs are regenerated.
+
 ## Example
 
 ```bash
