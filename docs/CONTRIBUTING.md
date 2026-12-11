@@ -8,7 +8,8 @@ For anyone changing this repository's files. To build or run a program, the [REA
   for the programs that load from BASIC.
 - Python 3, for `tests/parity.py`, and [Node.js](https://nodejs.org/), for `tools/make-cart-cfg.mjs`.
 - To change `6502.inc` or `6502-VDP.inc`: [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) checked out beside this
-  repository, for its include check (see [Checks](#checks)).
+  repository, for its include checks (see [Checks](#checks)), with AC6502-CRT, AC6502-PRG and AC6502-BIN beside it
+  too for `make check-copies`.
 
 ## Adding a program
 
@@ -83,13 +84,14 @@ the mechanism.
   cannot drift apart unnoticed.
 
 The header checks run on both pairs, `6502.h`/`6502.inc` and `6502-VDP.h`/`6502-VDP.inc`. After changing an include,
-run AC6502-ASM's `tools/check-include.py` on it, which checks it against a BIOS build. No tool compares the copy here
-with the others, so compare it by hand: `cmp 6502.inc ../AC6502-ASM/6502.inc`, and the same for `6502-VDP.inc`.
+run AC6502-ASM's `tools/check-include.py` on it, which checks it against a BIOS build, and `make check-copies` there,
+which compares AC6502-ASM's copy with this one and the three others.
 
 ## Conventions
 
 - **`6502.inc` and `6502-VDP.inc` are one file in five repositories:** the same bytes here and in AC6502-ASM,
-  AC6502-CRT, AC6502-PRG and AC6502-BIN. A change is made in all of them.
+  AC6502-CRT, AC6502-PRG and AC6502-BIN. A change is made in all of them, and AC6502-ASM's `make check-copies`
+  compares them.
 - **The banked configs are this repository's own.** They are not copies of AC6502-CRT's: a C config also carries
   `FEATURES`, `SYMBOLS`, the ZP and RAM areas and the `DATA` load-into-RAM split.
 - **Commit what the source builds:** the `.prg` or `.crt` and its `.lst`, for every build a program has. `.img`,
