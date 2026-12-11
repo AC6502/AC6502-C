@@ -65,8 +65,8 @@ Build and run for an ACE with an AC6502-PICOVDP on BIOS 2.x (`HelloWorldCart-VDP
     make VDP=1
     make VDP=1 run
 
-Until the emulator bundles BIOS 2.0 for the PICOVDP card, add
-`ROM=path/to/BIOS.bin` to boot a 2.0 image.
+The emulator boots its own copy of BIOS 2.x for the PICOVDP card. Add
+`ROM=path/to/BIOS.bin` to boot another image.
 
 Burn an EEPROM (28C256, via [minipro](https://gitlab.com/DavidGriffith/minipro)):
 
