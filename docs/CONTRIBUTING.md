@@ -7,9 +7,6 @@ For anyone changing this repository's files. To build or run a program, the [REA
 - The tools in [Building the programs](building.md#prerequisites): cc65, and bin2woz, cffs and the `6502` command
   for the programs that load from BASIC.
 - Python 3, for `tests/parity.py`, and [Node.js](https://nodejs.org/), for `tools/make-cart-cfg.mjs`.
-- To change `6502.inc` or `6502-VDP.inc`: [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) checked out beside this
-  repository, for its include checks (see [Checks](#checks)), with AC6502-CRT, AC6502-PRG and AC6502-BIN beside it
-  too for `make check-copies`.
 
 ## Adding a program
 
@@ -83,15 +80,14 @@ the mechanism.
 - **`tests/parity.py`** compares every address and every constant a header and its include both name, so the two
   cannot drift apart unnoticed.
 
-The header checks run on both pairs, `6502.h`/`6502.inc` and `6502-VDP.h`/`6502-VDP.inc`. After changing an include,
-run AC6502-ASM's `tools/check-include.py` on it, which checks it against a BIOS build, and `make check-copies` there,
-which compares AC6502-ASM's copy with this one and the three others.
+The header checks run on both pairs, `6502.h`/`6502.inc` and `6502-VDP.h`/`6502-VDP.inc`. An include you change is
+also checked by us, against a build of the BIOS and the copies in the other repositories. With
+[AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE) beside them, `forge check copies bios-include` is that check.
 
 ## Conventions
 
 - **`6502.inc` and `6502-VDP.inc` are one file in five repositories:** the same bytes here and in AC6502-ASM,
-  AC6502-CRT, AC6502-PRG and AC6502-BIN. A change is made in all of them, and AC6502-ASM's `make check-copies`
-  compares them.
+  AC6502-CRT, AC6502-PRG and AC6502-BIN. A change is made in all of them.
 - **The banked configs are this repository's own.** They are not copies of AC6502-CRT's: a C config also carries
   `FEATURES`, `SYMBOLS`, the ZP and RAM areas and the `DATA` load-into-RAM split.
 - **Commit what the source builds:** the `.prg` or `.crt` and its `.lst`, for every build a program has. `.img`,
