@@ -98,4 +98,4 @@ also checked by us, against a build of the BIOS and the copies in the other repo
 
 Open a pull request, one program or one change per request. If the program turned into something with a life of its
 own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://docs.ac6502.org/software/) on the documentation site.
+[add it to the software list](https://docs.ac6502.org/software) on the documentation site.

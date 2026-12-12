@@ -73,8 +73,7 @@ kind of collection for assembly and for BASIC. The assembly templates are
 [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a Flash Cart, and
 [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) for raw machine code with no BASIC stub.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 
