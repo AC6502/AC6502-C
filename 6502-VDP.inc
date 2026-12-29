@@ -4,7 +4,7 @@
 ;
 ;   CPU:       WDC 65C02S
 ;   Video:     AC6502-PICOVDP (SPEC draft 0.5)
-;   BIOS:      v2.2.0
+;   BIOS:      v2.3.0
 ;   Assembler: ca65 (cc65 toolchain) — uses := for absolute symbols
 ;
 ;   Include this file in programs for an ACE whose video card is a
@@ -79,10 +79,13 @@
 ;   checked — if non-zero, execution jumps there (cartridge takeover).
 ;   Otherwise a console check halts if no video/serial is found, and the
 ;   machine goes straight to BASIC, which prints its header:
-;     AC6502 BIOS v2.2
+;     AC6502 BIOS v2.3
 ;     BASIC v2.0 NNNNN BYTES FREE
 ;   On video the header is the console's first use, which brings the Text
-;   console up (see VIDEO CONSOLE).
+;   console up (see VIDEO CONSOLE).  While BASIC waits for a key, a cursor
+;   blinks where the next character goes (v2.3).  It keeps its state at
+;   $0320-$0323, and only BASIC uses it: a program that reads keys through
+;   the Kernal gets no cursor.
 ;
 ;   VIDEO CONSOLE
 ;   -------------
@@ -235,7 +238,8 @@ XFER_REMAIN         := $0317             ; 2 bytes — XModem byte count (output
 XFER_IO_SAVE        := $0319             ; 1 byte  — Saved IO_MODE during XModem transfer (internal use)
 
 ; RTC scratch (used by RtcWriteDate to pass century):
-RTC_BUF_CENT        := $030B             ; Century value for RtcReadDate / RtcWriteDate
+RTC_BUF_CENT        := $030B             ; Century value for RtcReadDate / RtcWriteDate, 0-39: the clock
+                                         ;   keeps no more than that
 
 ; Cartridge / boot redirect vector:
 BOOT_VECTOR         := $035B             ; 2 bytes — Boot redirect address (0=normal boot)
@@ -497,7 +501,8 @@ InitKB              := $A045             ; Initialize VIA for keyboard input
 ;   may be absent.  (BASIC's JOY() does this and reports $FF.)
 ;
 ;   Both routines release both encoders (KBDisable), read the port, then
-;   re-enable them (KBEnable).  The interrupt state is left alone.
+;   re-enable them (KBEnable).  The processor's interrupt flag is left
+;   alone; the keyboard's two VIA interrupts are off in between (v2.3).
 ;
 ;   Read a stick at most once a frame (after VSYNC or a timer tick), never
 ;   back to back.  Each call takes both ports away from the keyboard
@@ -509,9 +514,9 @@ InitKB              := $A045             ; Initialize VIA for keyboard input
 ;
 ;   A program that uses the sticks and not the keyboard can call KBDisable
 ;   once and then read GPIO_PORTB (joystick 1) and GPIO_PORTA (joystick 2)
-;   directly, with no wait per read.  A program that uses both gets a key
-;   typed while a stick is held when the stick lets go, if a stick holds a
-;   line the key's code needs.
+;   directly, with no wait per read; no key arrives until it calls KBEnable.
+;   A program that uses both gets a key typed while a stick is held when the
+;   stick lets go, if a stick holds a line the key's code needs.
 
 ReadJoystick1       := $A048             ; Read joystick 1 (VIA Port B)
                                          ;   Out: A = bitmask (active low, see above)
@@ -588,7 +593,8 @@ StWaitReady         := $A072             ; Wait for CF to become ready (BSY=0, R
                                          ;   Modifies: A, X, Y
 
 ; --- Timing ---
-SysDelay            := $A075             ; Delay for specified centiseconds (10 ms units)
+SysDelay            := $A075             ; Delay for specified centiseconds (10 ms units), timed for a
+                                         ;   1 MHz clock: at 2 MHz it is half as long
                                          ;   In: A = low byte, X = high byte (16-bit count)
                                          ;   Uses VIA T1 if available, else software loop
                                          ;   Modifies: A, X, Y (X/Y clobbered only in software-fallback path)
@@ -664,8 +670,11 @@ PrintDecU16         := $A096             ; Print an unsigned 16-bit value as dec
 KBDisable           := $A099             ; Release both encoders and wait for them to let go
                                          ;   Busy-waits ~200 us so the ports settle before reading
                                          ;   Safe to call while the caller owns the VIA timers
+                                         ;   Turns the keyboard's VIA interrupts (CA1, CB1) off until
+                                         ;   KBEnable, so a machine with no encoder gets no false
+                                         ;   keys (v2.3); $039D remembers which were on
                                          ;   Modifies: Flags, A
-KBEnable            := $A09C             ; Re-enable both keyboard encoders
+KBEnable            := $A09C             ; Re-enable both keyboard encoders, and their interrupts
                                          ;   Modifies: Flags, A
 
 ; --- NVRAM Save Slots (DS1511Y) (v1.6) ---
@@ -1251,7 +1260,7 @@ VC_REG_FONT         = $30                ; Load a built-in font: b7 layer, b6:0 
 
 ; --- BIOS Version ---
 BIOS_VERSION_MAJOR  = 2
-BIOS_VERSION_MINOR  = 2
+BIOS_VERSION_MINOR  = 3
 
 ; --- NVRAM Save Slots (v1.6) ---
 NV_SLOTS            = 16                 ; Save slots in RTC NVRAM

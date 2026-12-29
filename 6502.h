@@ -3,7 +3,7 @@
  * =============================================================================
  *
  *   CPU:       WDC 65C02S
- *   BIOS:      v1.8
+ *   BIOS:      v1.9
  *   Compiler:  cc65
  *
  *   The C counterpart of 6502.inc.  Include it to reach the Kernal routines,
@@ -120,7 +120,7 @@
 #define XFER_REMAIN         (*(volatile unsigned int *)0x0317)   /* XModem byte count */
 #define XFER_IO_SAVE        (*(volatile unsigned char *)0x0319)  /* Saved IO_MODE during XModem transfer */
 
-#define RTC_BUF_CENT        (*(volatile unsigned char *)0x030B)  /* Century for RtcReadDate / RtcWriteDate */
+#define RTC_BUF_CENT        (*(volatile unsigned char *)0x030B)  /* Century for RtcReadDate / RtcWriteDate, 0-39 */
 
 #define BOOT_VECTOR         (*(void (**)(void))0x035B)           /* Boot redirect address (0 = normal boot) */
 #define FS_IO_ADDR          (*(unsigned char **)0x037F)          /* Load/save address for FsLoadFileAddr / FsSaveFileAddr */
@@ -297,7 +297,8 @@ unsigned char ReadJoystick2(void);
  * fast as it can leaves the keyboard dead.  Once a frame also needs a
  * debounce: act on a press or a release only when two reads in a row agree.
  * A program that uses the sticks and not the keyboard can call KBDisable once
- * and read GPIO_PORTB (joystick 1) and GPIO_PORTA (joystick 2) directly. */
+ * and read GPIO_PORTB (joystick 1) and GPIO_PORTA (joystick 2) directly; no
+ * key arrives until it calls KBEnable. */
 
 #define JOY_A               0x01          /* Bit 0 */
 #define JOY_B               0x02          /* Bit 1 */
@@ -310,10 +311,11 @@ unsigned char ReadJoystick2(void);
 
 void KBDisable(void);
 /* Release both keyboard encoders and wait ~200 us for the ports to settle, so
- * GPIO_PORTA / GPIO_PORTB can be read directly. */
+ * GPIO_PORTA / GPIO_PORTB can be read directly.  The keyboard's VIA interrupts
+ * are off until KBEnable (v1.9). */
 
 void KBEnable(void);
-/* Re-enable both keyboard encoders. */
+/* Re-enable both keyboard encoders, and their interrupts. */
 
 /* --- Serial (R6551AP) --- */
 
@@ -395,8 +397,9 @@ unsigned char StWaitReady(void);
 /* --- Timing --- */
 
 void __fastcall__ SysDelay(unsigned int centiseconds);
-/* Block for centiseconds x 10 ms.  Uses the VIA timer if a GPIO card is
- * fitted, otherwise a calibrated software loop. */
+/* Block for centiseconds x 10 ms, timed for a 1 MHz clock: at 2 MHz it is half
+ * as long.  Uses the VIA timer if a GPIO card is fitted, otherwise a calibrated
+ * software loop. */
 
 /* --- System --- */
 
@@ -1066,7 +1069,7 @@ struct __ac_vc {
 
 /* --- BIOS Version --- */
 #define BIOS_VERSION_MAJOR  1
-#define BIOS_VERSION_MINOR  8
+#define BIOS_VERSION_MINOR  9
 
 /* --- NVRAM Save Slots (v1.6) --- */
 #define NV_SLOTS            16            /* Save slots in RTC NVRAM */
